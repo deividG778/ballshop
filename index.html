@@ -3,264 +3,516 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>D&G BallShop - ონლაინ სპორტული მაღაზია</title>
+<title>D&G BallShop - კალათბურთის ონლაინ მაღაზია</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    font-family: 'Sylfaen', Tahoma, sans-serif;
+    font-family: 'Roboto', sans-serif;
     margin: 0; padding: 0;
-    background: #f5f5f5;
+    background: #f2f4f8;
+    color: #222;
   }
+
   header {
-    background: #004aad;
+    background: #2e3a87;
     color: white;
-    padding: 15px 20px;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
   }
+
   header h1 {
     margin: 0;
+    font-weight: 700;
+    font-size: 24px;
+    cursor: pointer;
   }
-  nav {
+
+  header nav {
     display: flex;
-    justify-content: center;
-    background: #0066ff;
+    gap: 20px;
   }
-  nav button {
+
+  header nav button, header nav select {
     background: transparent;
     border: none;
     color: white;
-    padding: 15px 25px;
-    cursor: pointer;
     font-size: 16px;
-    transition: background 0.3s;
+    cursor: pointer;
+    padding: 5px 10px;
   }
-  nav button:hover, nav button.active {
-    background: #004aad;
+
+  header nav button:hover {
+    text-decoration: underline;
   }
-  main {
-    max-width: 1100px;
+
+  .container {
+    display: flex;
+    max-width: 1200px;
     margin: 20px auto;
-    padding: 0 20px 40px;
     background: white;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+    min-height: 600px;
   }
-  .products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
-    gap: 20px;
-  }
-  .product {
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #fafafa;
-  }
-  .product img {
-    max-width: 150px;
-    max-height: 150px;
-    object-fit: contain;
-    margin-bottom: 10px;
-  }
-  .product h3 {
-    margin: 10px 0 5px;
-    font-size: 18px;
-    text-align: center;
-  }
-  .product p.price {
-    font-weight: bold;
-    margin: 0 0 10px;
-    color: #004aad;
-  }
-  .product button {
-    padding: 8px 12px;
-    background: #0066ff;
-    border: none;
+
+  /* Sidebar categories */
+  .sidebar {
+    width: 220px;
+    background: #273b94;
     color: white;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.3s;
+    padding: 20px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
   }
-  .product button:hover {
-    background: #004aad;
-  }
-  #cart {
-    position: fixed;
-    top: 70px;
-    right: 20px;
-    background: white;
-    border: 1px solid #ddd;
-    width: 320px;
-    max-height: 400px;
-    overflow-y: auto;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
-    z-index: 999;
-  }
-  #cart h2 {
+
+  .sidebar h2 {
     margin-top: 0;
+    font-weight: 700;
+    margin-bottom: 20px;
     font-size: 20px;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 8px;
   }
-  #cart ul {
+
+  .category-list {
     list-style: none;
-    margin: 0;
     padding: 0;
   }
+
+  .category-list li {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    transition: background 0.3s;
+  }
+
+  .category-list li:hover, .category-list li.active {
+    background: #3c53c5;
+  }
+
+  /* Products section */
+  .main-content {
+    flex: 1;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+    gap: 25px;
+    margin-top: 10px;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s;
+  }
+
+  .product-card:hover {
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #f9fafb;
+  }
+
+  .product-info {
+    padding: 15px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .product-info h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+
+  .product-info p.price {
+    font-weight: 700;
+    color: #2e3a87;
+    margin: 0 0 15px;
+    font-size: 16px;
+  }
+
+  .btn-add {
+    padding: 10px 15px;
+    background: #2e3a87;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+
+  .btn-add:hover {
+    background: #4054b2;
+  }
+
+  /* Cart sidebar */
+  #cart {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 320px;
+    max-height: 500px;
+    background: white;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+    border-radius: 8px;
+    overflow-y: auto;
+    padding: 15px;
+    z-index: 9999;
+    display: none;
+  }
+
+  #cart h2 {
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  #cart ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
   #cart li {
     display: flex;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: 10px 0;
     border-bottom: 1px solid #eee;
   }
-  #cart li:last-child {
-    border-bottom: none;
-  }
+
   #cart li span.qty {
     margin-right: 10px;
+    color: #555;
+  }
+
+  #cart-footer {
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #cart-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+  }
+
+  #cart-buttons button {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  #clear-cart-btn {
+    background: #ff4c4c;
+    color: white;
+  }
+
+  #clear-cart-btn:hover {
+    background: #cc0000;
+  }
+
+  #checkout-btn {
+    background: #2e3a87;
+    color: white;
+  }
+
+  #checkout-btn:hover {
+    background: #4054b2;
+  }
+
+  /* Modal background */
+  .modal-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+  }
+
+  /* Modal box */
+  .modal {
+    background: white;
+    width: 90%;
+    max-width: 440px;
+    border-radius: 10px;
+    padding: 25px 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .modal h2 {
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  .modal .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
     color: #666;
   }
-  #cart button.clear-btn {
-    margin-top: 15px;
-    background: #ff4c4c;
+
+  /* Form styles */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input[type=text], input[type=email], input[type=password], select {
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+    transition: border-color 0.3s;
+  }
+
+  input[type=text]:focus, input[type=email]:focus, input[type=password]:focus, select:focus {
+    border-color: #2e3a87;
+    outline: none;
+  }
+
+  button.submit-btn {
+    background: #2e3a87;
+    color: white;
+    font-weight: 700;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.3s;
+  }
+
+  button.submit-btn:hover {
+    background: #4054b2;
+  }
+
+  /* Language toggle */
+  #lang-select {
+    background: transparent;
     border: none;
     color: white;
-    padding: 8px 12px;
-    border-radius: 4px;
+    font-size: 16px;
     cursor: pointer;
   }
-  #cart button.clear-btn:hover {
-    background: #cc0000;
+
+  /* Responsive */
+  @media (max-width: 850px) {
+    .container {
+      flex-direction: column;
+      margin: 10px;
+    }
+    .sidebar {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      overflow-x: auto;
+      gap: 12px;
+      padding: 10px 20px;
+    }
+    .category-list {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      margin: 0;
+    }
+    .category-list li {
+      flex-shrink: 0;
+      margin-bottom: 0;
+    }
+    .main-content {
+      padding: 15px 10px;
+    }
+    #cart {
+      width: 100%;
+      max-height: 300px;
+      top: auto;
+      bottom: 0;
+      right: 0;
+      border-radius: 8px 8px 0 0;
+    }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>D&G BallShop</h1>
+  <h1 id="logo">D&G BallShop</h1>
+  <nav>
+    <select id="lang-select" aria-label="ენა არჩევა">
+      <option value="ka">ქართული</option>
+      <option value="en">English</option>
+    </select>
+    <button id="btn-login">Login</button>
+    <button id="btn-register">Register</button>
+  </nav>
 </header>
 
-<nav>
-  <button class="category-btn active" data-category="all">ყველა</button>
-  <button class="category-btn" data-category="balls">ბურთები</button>
-  <button class="category-btn" data-category="jerseys">მაისურები</button>
-  <button class="category-btn" data-category="shorts">შორტები</button>
-  <button class="category-btn" data-category="uniforms">ფორმები</button>
-  <button class="category-btn" data-category="accessories">აქსესუარები</button>
-</nav>
+<div class="container">
+  <aside class="sidebar" aria-label="კატეგორიები">
+    <h2 data-i18n="categories">კატეგორიები</h2>
+    <ul class="category-list" role="list">
+      <li data-category="all" class="active" tabindex="0" role="button" aria-pressed="true" data-i18n="all">ყველა</li>
+      <li data-category="balls" tabindex="0" role="button" aria-pressed="false" data-i18n="balls">ბურთები</li>
+      <li data-category="jerseys" tabindex="0" role="button" aria-pressed="false" data-i18n="jerseys">მაისურები</li>
+      <li data-category="shorts" tabindex="0" role="button" aria-pressed="false" data-i18n="shorts">შორტები</li>
+      <li data-category="uniforms" tabindex="0" role="button" aria-pressed="false" data-i18n="uniforms">ფორმები</li>
+      <li data-category="accessories" tabindex="0" role="button" aria-pressed="false" data-i18n="accessories">აქსესუარები</li>
+    </ul>
+  </aside>
 
-<main>
-  <div class="products" id="products">
-    <!-- პროდუქტები აქ ჩაეტვირთება -->
-  </div>
-</main>
+  <main class="main-content" aria-live="polite" aria-atomic="true">
+    <h2 data-i18n="products">პროდუქტები</h2>
+    <div class="products-grid" id="products"></div>
+  </main>
+</div>
 
-<div id="cart" style="display:none;">
-  <h2>კალათა</h2>
+<!-- კალათა -->
+<div id="cart" aria-label="კალათა" role="region" aria-live="polite" aria-atomic="true">
+  <h2 data-i18n="cart">კალათა</h2>
   <ul id="cart-items"></ul>
-  <button class="clear-btn" id="clear-cart">კალათის გასუფთავება</button>
+  <div id="cart-footer">
+    <span data-i18n="total">ჯამი:</span>
+    <span id="cart-total">0 ლარი</span>
+  </div>
+  <div id="cart-buttons">
+    <button id="clear-cart-btn" aria-label="კალათის გასუფთავება" data-i18n="clearCart">გასუფთავება</button>
+    <button id="checkout-btn" aria-label="გადახდა" data-i18n="checkout">გადახდა</button>
+  </div>
+</div>
+
+<!-- გადახდის მოდალი -->
+<div class="modal-bg" id="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="modal-checkout-title" tabindex="-1">
+  <div class="modal">
+    <button class="close-btn" aria-label="დახურვა" id="close-checkout">&times;</button>
+    <h2 id="modal-checkout-title" data-i18n="checkout">გადახდა</h2>
+    <form id="checkout-form" novalidate>
+      <label for="card-name" data-i18n="cardName">სესხის ბარათის სახელი</label>
+      <input type="text" id="card-name" placeholder="სახელი გვარი" required />
+      
+      <label for="card-number" data-i18n="cardNumber">ბარათის ნომერი</label>
+      <input type="text" id="card-number" placeholder="1234 5678 9012 3456" pattern="\d{16}" maxlength="16" required />
+      
+      <label for="card-expiry" data-i18n="cardExpiry">ვადა</label>
+      <input type="text" id="card-expiry" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/?([0-9]{2})" maxlength="5" required />
+      
+      <label for="card-cvc" data-i18n="cardCVC">CVC კოდი</label>
+      <input type="text" id="card-cvc" placeholder="123" pattern="\d{3}" maxlength="3" required />
+      
+      <label for="tax-id" data-i18n="taxId">საგადასახადო იდენტიფიკაციის ნომერი</label>
+      <input type="text" id="tax-id" placeholder="123456789" required />
+      
+      <button type="submit" class="submit-btn" data-i18n="pay">გადახდა</button>
+    </form>
+  </div>
+</div>
+
+<!-- მოდალი: ლოგინი -->
+<div class="modal-bg" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="modal-login-title" tabindex="-1">
+  <div class="modal">
+    <button class="close-btn" aria-label="დახურვა" id="close-login">&times;</button>
+    <h2 id="modal-login-title" data-i18n="login">შესვლა</h2>
+    <form id="login-form" novalidate>
+      <label for="login-email" data-i18n="email">ელ. ფოსტა</label>
+      <input type="email" id="login-email" required placeholder="you@example.com" />
+      <label for="login-password" data-i18n="password">პაროლი</label>
+      <input type="password" id="login-password" required minlength="6" />
+      <button type="submit" class="submit-btn" data-i18n="login">შესვლა</button>
+    </form>
+  </div>
+</div>
+
+<!-- მოდალი: რეგისტრაცია -->
+<div class="modal-bg" id="modal-register" role="dialog" aria-modal="true" aria-labelledby="modal-register-title" tabindex="-1">
+  <div class="modal">
+    <button class="close-btn" aria-label="დახურვა" id="close-register">&times;</button>
+    <h2 id="modal-register-title" data-i18n="register">რეგისტრაცია</h2>
+    <form id="register-form" novalidate>
+      <label for="register-email" data-i18n="email">ელ. ფოსტა</label>
+      <input type="email" id="register-email" required placeholder="you@example.com" />
+      <label for="register-password" data-i18n="password">პაროლი</label>
+      <input type="password" id="register-password" required minlength="6" />
+      <button type="submit" class="submit-btn" data-i18n="register">რეგისტრაცია</button>
+    </form>
+  </div>
 </div>
 
 <script>
-  const productsData = [
-    {id:1, category:'balls', name:'ბასკეტბოლის ბურთი Spalding', price:120, img:'https://cdn-icons-png.flaticon.com/512/1364/1364085.png'},
-    {id:2, category:'balls', name:'ბასკეტბოლის ბურთი Nike', price:100, img:'https://cdn-icons-png.flaticon.com/512/2331/2331928.png'},
-
-    {id:3, category:'jerseys', name:'ბასკეტბოლის მაისური №23', price:75, img:'https://cdn-icons-png.flaticon.com/512/2920/2920069.png'},
-    {id:4, category:'jerseys', name:'ბასკეტბოლის მაისური №7', price:70, img:'https://cdn-icons-png.flaticon.com/512/2920/2920053.png'},
-
-    {id:5, category:'shorts', name:'სპორტული შორტი Nike', price:45, img:'https://cdn-icons-png.flaticon.com/512/137/137262.png'},
-    {id:6, category:'shorts', name:'სპორტული შორტი Adidas', price:50, img:'https://cdn-icons-png.flaticon.com/512/137/137266.png'},
-
-    {id:7, category:'uniforms', name:'სრული ბასკეტბოლის ფორმა №12', price:150, img:'https://cdn-icons-png.flaticon.com/512/2920/2920093.png'},
-    {id:8, category:'uniforms', name:'სრული ბასკეტბოლის ფორმა №30', price:160, img:'https://cdn-icons-png.flaticon.com/512/2920/2920101.png'},
-
-    {id:9, category:'accessories', name:'სპორტული ჩანთა', price:35, img:'https://cdn-icons-png.flaticon.com/512/869/869636.png'},
-    {id:10, category:'accessories', name:'სპორტული წყლის ბოთლი', price:15, img:'https://cdn-icons-png.flaticon.com/512/3024/3024586.png'},
-  ];
-
-  const productsContainer = document.getElementById('products');
-  const cartContainer = document.getElementById('cart');
-  const cartItemsContainer = document.getElementById('cart-items');
-  const clearCartBtn = document.getElementById('clear-cart');
-  let cart = [];
-
-  function renderProducts(category = 'all') {
-    productsContainer.innerHTML = '';
-    const filtered = category === 'all' ? productsData : productsData.filter(p => p.category === category);
-    if (filtered.length === 0) {
-      productsContainer.innerHTML = '<p style="text-align:center; padding: 40px;">პროდუქტი ვერ მოიძებნა</p>';
-      return;
-    }
-    filtered.forEach(p => {
-      const productEl = document.createElement('div');
-      productEl.className = 'product';
-      productEl.innerHTML = `
-        <img src="${p.img}" alt="${p.name}" />
-        <h3>${p.name}</h3>
-        <p class="price">${p.price} ლარი</p>
-        <button data-id="${p.id}">კალათაში დამატება</button>
-      `;
-      productsContainer.appendChild(productEl);
-    });
-    document.querySelectorAll('.product button').forEach(btn => {
-      btn.addEventListener('click', e => {
-        const id = parseInt(e.target.dataset.id);
-        addToCart(id);
-      });
-    });
-  }
-
-  function addToCart(id) {
-    const product = productsData.find(p => p.id === id);
-    if (!product) return;
-
-    const existing = cart.find(item => item.id === id);
-    if (existing) {
-      existing.qty++;
-    } else {
-      cart.push({id: product.id, name: product.name, price: product.price, qty:1});
-    }
-    updateCartUI();
-  }
-
-  function updateCartUI() {
-    if (cart.length === 0) {
-      cartContainer.style.display = 'none';
-      return;
-    }
-    cartContainer.style.display = 'block';
-    cartItemsContainer.innerHTML = '';
-    cart.forEach(item => {
-      const li = document.createElement('li');
-      li.innerHTML = `
-        <span>${item.name}</span>
-        <span><span class="qty">x${item.qty}</span> ${item.price * item.qty} ლარი</span>
-      `;
-      cartItemsContainer.appendChild(li);
-    });
-  }
-
-  clearCartBtn.addEventListener('click', () => {
-    cart = [];
-    updateCartUI();
-  });
-
-  document.querySelectorAll('.category-btn').forEach(btn => {
-    btn.addEventListener('click', e => {
-      document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts(btn.dataset.category);
-    });
-  });
-
-  renderProducts();
-</script>
-
-</body>
-</html>
+// პროდუქტების მონაცემები ქართულად და ინგლისურად
+const productsData = {
+  ka: [
+    {
+      id: 1,
+      category: "balls",
+      name: "კალათბურთის ბურთი Spalding",
+      price: 120,
+      img: "https://cdn-icons-png.flaticon.com/512/2969/2969926.png"
+    },
+    {
+      id: 2,
+      category: "jerseys",
+      name: "კალათბურთის მაისური Nike",
+      price: 80,
+      img: "https://cdn-icons-png.flaticon.com/512/857/857681.png"
+    },
+    {
+      id: 3,
+      category: "shorts",
+      name: "კალათბურთის შორტები Adidas",
+      price: 60,
+      img: "https://cdn-icons-png.flaticon.com/512/135/135620.png"
+    },
+    {
+      id: 4,
+      category: "uniforms",
+      name: "კალათბურთის ფორმა Under Armour",
+      price: 140,
+      img: "https://cdn-icons-png.flaticon.com/512/2506/2506359.png"
+    },
+    {
+      id: 5,
+      category: "accessories",
+      name
