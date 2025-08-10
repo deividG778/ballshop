@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D&G BallShop - ონლაინ სპორტული მაღაზია</title>
+<style>
+  body {
+    font-family: 'Sylfaen', Tahoma, sans-serif;
+    margin: 0; padding: 0;
+    background: #f5f5f5;
+  }
+  header {
+    background: #004aad;
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    background: #0066ff;
+  }
+  nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 15px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+  }
+  nav button:hover, nav button.active {
+    background: #004aad;
+  }
+  main {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px 40px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 20px;
+  }
+  .product {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fafafa;
+  }
+  .product img {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+  }
+  .product h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+    text-align: center;
+  }
+  .product p.price {
+    font-weight: bold;
+    margin: 0 0 10px;
+    color: #004aad;
+  }
+  .product button {
+    padding: 8px 12px;
+    background: #0066ff;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+  .product button:hover {
+    background: #004aad;
+  }
+  #cart {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+    z-index: 999;
+  }
+  #cart h2 {
+    margin-top: 0;
+    font-size: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+  }
+  #cart ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #cart li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  #cart li:last-child {
+    border-bottom: none;
+  }
+  #cart li span.qty {
+    margin-right: 10px;
+    color: #666;
+  }
+  #cart button.clear-btn {
+    margin-top: 15px;
+    background: #ff4c4c;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #cart button.clear-btn:hover {
+    background: #cc0000;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>D&G BallShop</h1>
+</header>
+
+<nav>
+  <button class="category-btn active" data-category="all">ყველა</button>
+  <button class="category-btn" data-category="balls">ბურთები</button>
+  <button class="category-btn" data-category="jerseys">მაისურები</button>
+  <button class="category-btn" data-category="shorts">შორტები</button>
+  <button class="category-btn" data-category="uniforms">ფორმები</button>
+  <button class="category-btn" data-category="accessories">აქსესუარები</button>
+</nav>
+
+<main>
+  <div class="products" id="products">
+    <!-- პროდუქტები აქ ჩაეტვირთება -->
+  </div>
+</main>
+
+<div id="cart" style="display:none;">
+  <h2>კალათა</h2>
+  <ul id="cart-items"></ul>
+  <button class="clear-btn" id="clear-cart">კალათის გასუფთავება</button>
+</div>
+
+<script>
+  const productsData = [
+    {id:1, category:'balls', name:'ბასკეტბოლის ბურთი Spalding', price:120, img:'https://cdn-icons-png.flaticon.com/512/1364/1364085.png'},
+    {id:2, category:'balls', name:'ბასკეტბოლის ბურთი Nike', price:100, img:'https://cdn-icons-png.flaticon.com/512/2331/2331928.png'},
+
+    {id:3, category:'jerseys', name:'ბასკეტბოლის მაისური №23', price:75, img:'https://cdn-icons-png.flaticon.com/512/2920/2920069.png'},
+    {id:4, category:'jerseys', name:'ბასკეტბოლის მაისური №7', price:70, img:'https://cdn-icons-png.flaticon.com/512/2920/2920053.png'},
+
+    {id:5, category:'shorts', name:'სპორტული შორტი Nike', price:45, img:'https://cdn-icons-png.flaticon.com/512/137/137262.png'},
+    {id:6, category:'shorts', name:'სპორტული შორტი Adidas', price:50, img:'https://cdn-icons-png.flaticon.com/512/137/137266.png'},
+
+    {id:7, category:'uniforms', name:'სრული ბასკეტბოლის ფორმა №12', price:150, img:'https://cdn-icons-png.flaticon.com/512/2920/2920093.png'},
+    {id:8, category:'uniforms', name:'სრული ბასკეტბოლის ფორმა №30', price:160, img:'https://cdn-icons-png.flaticon.com/512/2920/2920101.png'},
+
+    {id:9, category:'accessories', name:'სპორტული ჩანთა', price:35, img:'https://cdn-icons-png.flaticon.com/512/869/869636.png'},
+    {id:10, category:'accessories', name:'სპორტული წყლის ბოთლი', price:15, img:'https://cdn-icons-png.flaticon.com/512/3024/3024586.png'},
+  ];
+
+  const productsContainer = document.getElementById('products');
+  const cartContainer = document.getElementById('cart');
+  const cartItemsContainer = document.getElementById('cart-items');
+  const clearCartBtn = document.getElementById('clear-cart');
+  let cart = [];
+
+  function renderProducts(category = 'all') {
+    productsContainer.innerHTML = '';
+    const filtered = category === 'all' ? productsData : productsData.filter(p => p.category === category);
+    if (filtered.length === 0) {
+      productsContainer.innerHTML = '<p style="text-align:center; padding: 40px;">პროდუქტი ვერ მოიძებნა</p>';
+      return;
+    }
+    filtered.forEach(p => {
+      const productEl = document.createElement('div');
+      productEl.className = 'product';
+      productEl.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" />
+        <h3>${p.name}</h3>
+        <p class="price">${p.price} ლარი</p>
+        <button data-id="${p.id}">კალათაში დამატება</button>
+      `;
+      productsContainer.appendChild(productEl);
+    });
+    document.querySelectorAll('.product button').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const id = parseInt(e.target.dataset.id);
+        addToCart(id);
+      });
+    });
+  }
+
+  function addToCart(id) {
+    const product = productsData.find(p => p.id === id);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({id: product.id, name: product.name, price: product.price, qty:1});
+    }
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    if (cart.length === 0) {
+      cartContainer.style.display = 'none';
+      return;
+    }
+    cartContainer.style.display = 'block';
+    cartItemsContainer.innerHTML = '';
+    cart.forEach(item => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${item.name}</span>
+        <span><span class="qty">x${item.qty}</span> ${item.price * item.qty} ლარი</span>
+      `;
+      cartItemsContainer.appendChild(li);
+    });
+  }
+
+  clearCartBtn.addEventListener('click', () => {
+    cart = [];
+    updateCartUI();
+  });
+
+  document.querySelectorAll('.category-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(btn.dataset.category);
+    });
+  });
+
+  renderProducts();
+</script>
+
+</body>
+</html>
